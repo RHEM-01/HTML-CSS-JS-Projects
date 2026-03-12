@@ -1,0 +1,146 @@
+@import url(https://fonts.googleapis.com/css?family=Outfit:100,200,300,regular,500,600,700,800,900);
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Outfit";
+}
+
+body {
+    background-color: #333;
+}
+
+#button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgb(96, 83, 83);
+    width: 200px;
+    height: 50px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 100em;
+    background-color: brown;
+    color: #fff;
+    box-shadow:
+    0 0 .5em 0 rgba(255, 255, 255, 0.341) inset,
+    5px 5px 10px 0px rgba(0, 0, 0, 0.236);
+}
+
+#container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    background: #00000056;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease-in, visibility 0.4s ease-in;
+}
+
+#container.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+#dialogue {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.366);
+    transform: scale(0.7);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#container.show #dialogue {
+    transform: scale(1);
+}
+
+#dialogue h1 {
+    margin-bottom: 1.5rem;
+    color: #333;
+}
+
+#container #dialogue form div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+input:focus {
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.236);
+}
+
+#error-message {
+    color: #ff4d4d; 
+    font-size: 0.85rem; 
+    text-align: center; 
+    margin-bottom: 10px; 
+    /* min-height: 1.2rem; */
+}
+
+.buttons{
+    flex-direction: column;
+}
+
+#container #dialogue form button{
+    border: none;
+    font-size: 1rem;
+    border-radius: 30px;
+    background-color: #e4e4e4;
+    color: #000000;
+    padding: 10px 30px;
+    transition: background-color ease 0.3s,
+                transform ease 0.1s;
+    cursor: pointer;
+}
+#container #dialogue form button:hover {
+    background-color: #cdcdcd;
+    transform: translateY(2px)
+}
+
+#container #dialogue form #login.active-btn {
+    width: 100%;
+    background-color: #333;
+    color: #fff;
+}
+
+#container #dialogue form .buttons {
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+}
+
+
+#container #dialogue form .buttons p {
+    text-align: center;
+    color: #b4b4b4;
+    font-size: 0.8rem;
+    margin-top: 20px;
+}
+
+#container #dialogue form .buttons .divider {
+    display: flex;
+}
+
+@keyframes shake {
+    0%, 100% { transform: scale(1) translateX(0); }
+    25% { transform: scale(1) translateX(-5px); }
+    75% { transform: scale(1) translateX(5px); }
+}

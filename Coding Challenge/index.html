@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Challenge</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="start-screen screen active" id="start-screen">
+        <div class="illustration"></div>
+        <h1>Yo... Welcome to the Frontend Fundamentals Quiz!</h1>
+        <p>Ready to test your skills? We’re diving into HTML for structure, CSS for style, and JavaScript for logic.</p>
+
+        <!-- <div class="input-fields">
+            <div class="skill-level">
+                <label for="skill-level">Select your skill level:</label>
+                <select name="skill-level" id="skill-level">
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                </select>
+            </div>
+        </div> -->
+
+        <button type="button" id="start-btn">Test your skills</button>
+    </div>
+
+    <div class="screen quiz-screen" id="quiz-screen">
+        <h1 id="level-title">Fix the code.</h1>
+        <div class="instruction" id="instruction">
+            <p id="instruction-text"></p>
+        </div>
+        <section class="code_fix">
+            <nav>
+                <button class="button-active" id="html-btn">HTML</button>
+                <button id="css-btn">CSS</button>
+                <button id="js-btn">JavaScript</button>
+            </nav>
+            <div class="editor">
+                <textarea class="editor-active" id="html-code"></textarea>
+                <textarea id="css-code"></textarea>
+                <textarea id="js-code" spellcheck="false"></textarea>
+            </div>
+            <iframe src="" frameborder="0" id="output"></iframe>
+        </section>
+        <button id="submit">Submit</button>
+    </div>
+
+    <div class="msg" id="msg">
+        <!-- <i class="fa-regular fa-circle-xmark"></i> -->
+        <p id="msg-text">Hello</p>
+    </div>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

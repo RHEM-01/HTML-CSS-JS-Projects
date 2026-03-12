@@ -1,0 +1,233 @@
+@import url(https://fonts.googleapis.com/css?family=Outfit:100,200,300,regular,500,600,700,800,900);
+
+:root {
+  --primary-glow: rgba(255, 213, 0, 0.711);
+  --button-bg: antiquewhite;
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --text-main: #000000;
+  --text-muted: #575e6a;
+}
+.dark {
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Outfit";
+}
+
+body {
+    background-color: antiquewhite;
+}
+
+.main-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    padding: 2rem;
+}
+
+.main-container .in-progress, .completed{
+    width: 500px;
+    max-width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    border-radius: 20px;
+    min-height: 100px;
+    padding: 10px;
+}
+
+.main-container .in-progress {
+    background-color: rgba(255, 213, 0, 0.711);
+    box-shadow: 5px 5px 10px 0px rgba(214, 179, 0, 0.5);
+}
+.main-container .completed {
+    background-color: rgba(0, 255, 170, 0.727);
+    box-shadow: 5px 5px 10px 0px rgba(0, 224, 149, 0.5);
+}
+
+.main-container .in-progress .header, .completed .header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.main-container .in-progress .header button, .completed .header button{
+    border: none;
+    font-size: 2rem;
+    padding: 0 10px;
+    border-radius: 10px;
+    background-color: #fff;
+}
+
+.main-container .in-progress .tasks, .completed .tasks {
+    background-color: rgba(255, 255, 255, 0.5);
+    width: 100%;
+    min-height: 50px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #00000061;
+    padding: 10px;
+    gap: 10px;
+}
+
+.task-item {
+  padding: 20px;
+  width: 100%;
+  background: #ffffffec;
+  color: rgb(0, 0, 0);
+  cursor: grab;
+  border-radius: 8px;
+}
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.delete-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0 5px;
+    transition: color 0.2s;
+}
+
+.delete-btn:hover {
+    color: #ef4444; /* A soft red for delete */
+}
+
+.task-item p {
+    color: #6c6c6c;
+}
+
+.task-item.dragging {
+  opacity: 0.5;
+  cursor: grabbing;
+}
+.over {
+  background: rgba(52, 152, 219, 0.2);
+  border-color: #3498db;
+}
+
+.modal-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    background-color: rgba(0, 0, 0, 0.37);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease-in, visibility 0.4s ease-in;
+}
+
+.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-container .modal {
+    width: 100%;
+    max-width: 400px;
+    min-height: 200px;
+    padding: 2.5rem;
+    background: var(--button-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    transform: scale(0.7);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.show .modal {
+    transform: scale(1);
+}
+
+.form-card {
+  width: 100%;  
+}
+
+.form-card h1 {
+  color: var(--text-main);
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+
+.form-card .input-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-card label {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.form-card input, textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: rgba(82, 82, 82, 0.2);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  color: white;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.form-card input:focus, textarea:focus {
+  border-color: var(--primary-glow);
+  box-shadow: 0 0 0 3px rgba(250, 235, 215, 0.2);
+  background: rgba(62, 62, 62, 0.3);
+}
+
+.form-card textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.form-card button {
+  width: 100%;
+  padding: 0.8rem;
+  margin-top: 1rem;
+  background: var(--primary-glow);
+  color: black;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.2s ease;
+}
+
+.form-card button:hover {
+  background: rgba(0, 255, 170, 0.727);
+  transform: translateY(-5px);
+  box-shadow: 0 0 15px rgba(0, 255, 170, 0.4);
+}
+
+.form-card button:active {
+  transform: scale(0.98);
+}

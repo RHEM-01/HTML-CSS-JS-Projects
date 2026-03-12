@@ -1,0 +1,87 @@
+body {
+    background-color: antiquewhite;
+}
+
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 10px;
+    border-radius: 20px;
+}
+
+.container div input {
+    border: 1px solid black;
+    font-size: 1rem;
+    padding: 10px 15px;
+    /* box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.2); */
+    border-radius: 10px 0 0 10px;
+}
+
+.container div button {
+    border: none;
+    background-color: cadetblue;
+    padding: 10px 20px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 0 10px 10px 0;
+    cursor: pointer;
+}
+
+.container .msg {
+    display: none;
+    background-color: rgb(222, 180, 135);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 10px;
+    transition: display ease-in-out 0.5s;
+}
+
+.container .msg p {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.container .msg.success {
+    display: block;
+    background-color: cadetblue;
+}
+.container .msg.error {
+    display: block;
+    background-color: rgb(160, 95, 95);
+}
+#apply-btn {
+    border-radius: 5px;
+    width: 200px;
+    padding: 10px 20px;
+    box-shadow: 5px 5px black;
+    transition: transform ease 0.1s;
+    background-color: darkcyan;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+}
+#apply-btn:hover {
+    box-shadow: 5px 5px black inset;
+    transform: translateY(3px);
+}
+
+#reset-btn {
+    border-radius: 5px;
+    width: 200px;
+    padding: 10px 20px;
+    box-shadow: 5px 5px black;
+    transition: transform ease 0.1s;
+    background-color: rgb(139, 0, 0);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+}
+#reset-btn:hover {
+    box-shadow: 5px 5px black inset;
+    transform: translateY(3px);
+}
